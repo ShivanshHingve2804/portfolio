@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Fira Code", "Inter", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Fira Code", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, monospace;
+  --font-prose: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --theme-backdrop: #e2e8f0;
+  --theme-background: #ffffff;
+  --theme-stroke: #cbd5e1;
+  --theme-foreground: #475569;
+  --theme-heading: #0f172a;
+}
+
+.dark {
+  --theme-backdrop: #020618;
+  --theme-background: #0f172b;
+  --theme-stroke: #314158;
+  --theme-foreground: #90a1b9;
+  --theme-heading: #f8fafc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-mono);
+  }
+
+  .prose-copy {
+    font-family: var(--font-prose);
+  }
+}
+
+.dot-canvas {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dashReverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 36;
+  }
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.03);
+  }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 8 6;
+  animation: dashFlow 1.1s linear infinite;
+}
+
+.animate-dash-reverse {
+  stroke-dasharray: 8 6;
+  animation: dashReverse 1.1s linear infinite;
+}
+
+.animate-node-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-dash-flow,
+  .animate-dash-reverse,
+  .animate-node-ring {
+    animation: none;
+  }
+}
