@@ -17,7 +17,7 @@ export const PROFILE = {
   github: 'https://github.com/ShivanshHingve2804',
   linkedin: 'https://linkedin.com/in/shivansh-hingve-6a18a7258',
   huggingface: 'https://huggingface.co/ShivanshSenpai',
-  cdaLive: 'https://codedebugarena-sf2pdj.v2.appdeploy.ai/',
+  cdaLive: 'https://codedebugarena.shivanshhingve.workers.dev/',
 };
 
 export const ACCENT_THEMES: Record<ProjectAccent, AccentTheme> = {
